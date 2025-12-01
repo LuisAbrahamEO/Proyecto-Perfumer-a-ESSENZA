@@ -1,0 +1,344 @@
+/* =========================================
+   ESTILOS GENERALES / HOME (TIENDA)
+   ========================================= */
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Banner superior (HOME) */
+.top-banner {
+  background: linear-gradient(90deg, #ff6ea0, #ffb347);
+  font-size: 0.9rem;
+}
+
+/* HERO */
+.hero-section {
+  background: radial-gradient(circle at top left, #ffe1f0, #c4d9ff);
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+}
+
+.hero-text h1 {
+  color: #1f2933;
+}
+
+.hero-text p {
+  color: #4b5563;
+}
+
+.hero-cta {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Botella "fake" del hero */
+.hero-bottle {
+  width: 200px;
+  height: 260px;
+  border-radius: 40px;
+  background: linear-gradient(180deg, #fefefe, #d2e3ff);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.hero-bottle::before {
+  content: "";
+  position: absolute;
+  inset: 10px 20px auto;
+  height: 50px;
+  border-radius: 30px 30px 20px 20px;
+  background: linear-gradient(180deg, #f5f5f5, #e1e1e1);
+}
+
+/* CATEGORÍAS */
+.category-card {
+  padding: 18px;
+  border-radius: 14px;
+  color: #fff;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.category-card h5 {
+  font-weight: 700;
+}
+
+.category-card p {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.category-dupes {
+  background: linear-gradient(135deg, #00bcd4, #4dd0e1);
+}
+
+.category-makeup {
+  background: linear-gradient(135deg, #f06292, #ba68c8);
+}
+
+.category-arabic {
+  background: linear-gradient(135deg, #8e44ad, #d35400);
+}
+
+/* CARDS PRODUCTO HOME */
+.card-title {
+  font-size: 0.98rem;
+}
+
+.card-text {
+  font-size: 0.85rem;
+}
+
+.price-tag {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.product-card-img-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.product-card-img {
+  max-width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Modal: pequeños ajustes */
+#authModal .form-label {
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   PANEL ADMIN ESSENZA
+   ========================================= */
+
+.admin-body {
+  background: #f7f1f5;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* La banda superior del ADMIN (sin afectar al home) */
+.admin-body .top-banner {
+  background: linear-gradient(90deg, #ff7bb0, #ffb36b);
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 4px 0;
+}
+
+.top-banner-text {
+  letter-spacing: 0.03em;
+}
+
+/* Navbar admin */
+.admin-navbar {
+  background: #15151f;
+  color: #fff;
+}
+
+.admin-logo {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.admin-user-label {
+  font-size: 0.9rem;
+}
+
+/* Cards */
+.admin-card {
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.admin-wrapper {
+  min-height: calc(100vh - 110px);
+}
+
+/* Contenedor tabla con scroll vertical opcional */
+.admin-table-wrapper {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+
+/* Tabla admin base */
+.admin-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+}
+
+.admin-table th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #777;
+  border-bottom-width: 1px;
+}
+
+.admin-table tbody tr:nth-child(odd) {
+  background-color: #fdf6ff;
+}
+
+.admin-table tbody tr:nth-child(even) {
+  background-color: #f8f2e8;
+}
+
+/* Botones de acción */
+.btn-action {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+}
+
+.btn-action-edit {
+  background-color: #ffe5f1;
+  color: #e35b95;
+}
+
+.btn-action-edit:hover {
+  background-color: #ffcee5;
+}
+
+.btn-action-delete {
+  background-color: #ffe7e3;
+  color: #e5533d;
+}
+
+.btn-action-delete:hover {
+  background-color: #ffd9d1;
+}
+
+/* Alert interno del formulario */
+#admin-alert {
+  font-size: 0.85rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 991.98px) {
+  .admin-card {
+    margin-bottom: 1rem;
+  }
+}
+
+/* =========================================
+   AJUSTES FINALES TABLA ADMIN (ALINEACIÓN)
+   ========================================= */
+
+/* Alineación vertical consistente en celdas */
+.admin-table th,
+.admin-table td {
+  vertical-align: middle !important;
+}
+
+/* Miniatura de imagen en columna IMAGEN */
+.mini-img {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto; /* centrada en la celda */
+}
+
+/* Seguridad extra: cualquier img dentro de la tabla admin */
+.admin-table td img {
+  max-width: 55px;
+  max-height: 55px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Celda de acciones bien alineada */
+.actions-cell {
+  text-align: center !important;
+  white-space: nowrap;
+}
+
+/* Botones en línea dentro de la celda de acciones */
+.actions-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+
+/* ==============================
+   TABLA ADMIN – ALINEACIÓN
+   ============================== */
+
+/* La tabla no se comprime raro */
+.admin-table {
+  table-layout: fixed;
+  width: 100%;
+}
+
+/* Anchos aproximados de columnas */
+.admin-table th:nth-child(1) { width: 5%; }   /* ID */
+.admin-table th:nth-child(2) { width: 20%; }  /* Nombre */
+.admin-table th:nth-child(3) { width: 25%; }  /* Descripción */
+.admin-table th:nth-child(4) { width: 10%; }  /* Precio */
+.admin-table th:nth-child(5) { width: 10%; }  /* Stock */
+.admin-table th:nth-child(6) { width: 10%; }  /* Imagen */
+.admin-table th:nth-child(7) { width: 10%; }  /* Acciones */
+
+/* Alineación vertical uniforme */
+.admin-table th,
+.admin-table td {
+  vertical-align: middle !important;
+}
+
+/* Imagen miniatura */
+.mini-img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;  /* centrada en la celda */
+}
+
+/* Celda de acciones: no romper línea */
+.actions-cell {
+  text-align: center !important;
+  white-space: nowrap !important;
+  padding-right: 8px;
+}
+
+/* Contenedor de botones */
+.actions-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Botones de acción en línea */
+.actions-wrapper .btn-action {
+  display: inline-flex;
+}
+
+/* Por seguridad, que ninguna imagen gigante rompa el layout */
+.admin-table td img {
+  max-width: 70px;
+  max-height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+}

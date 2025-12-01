@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <title>Panel Admin | ESSENZA</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Tus estilos -->
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="admin-body">
+
+    <!-- Barra superior -->
+    <header class="top-banner">
+        <div class="top-banner-text">
+            Panel administrador ESSENZA
+        </div>
+    </header>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg admin-navbar">
+        <div class="container-fluid">
+            <span class="navbar-brand admin-logo">ESSENZA</span>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <span class="admin-user-label">
+                    Admin: <strong id="admin-name"></strong>
+                </span>
+                <button id="btn-logout" class="btn btn-outline-light btn-sm">
+                    Cerrar sesión
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO -->
+    <main class="admin-main container-fluid py-4">
+        <div class="row g-4 admin-wrapper">
+
+            <!-- Columna izquierda -->
+            <section class="col-12 col-lg-3">
+                <div class="card admin-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3" id="form-title">Crear producto</h5>
+
+                        <div id="admin-alert" class="alert d-none" role="alert"></div>
+
+                        <form id="product-form">
+                            <input type="hidden" id="product-id" />
+
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre</label>
+                                <input type="text" id="nombre" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label">Descripción</label>
+                                <input type="text" id="descripcion" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="precio" class="form-label">Precio</label>
+                                <input type="number" step="0.01" id="precio" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="stock" class="form-label">Stock</label>
+                                <input type="number" id="stock" class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="imagen" class="form-label">Imagen</label>
+                                <input type="file" id="imagen" name="imagen" accept="image/*" class="form-control" />
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" id="btn-save" class="btn btn-primary flex-fill">Crear</button>
+                                <button type="button" id="btn-cancel-edit" class="btn btn-outline-secondary flex-fill d-none">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna derecha -->
+            <section class="col-12 col-lg-9">
+                <div class="card admin-card">
+                    <div class="card-body">
+                        <h5 class="card-title mb-3">Productos del catálogo</h5>
+
+                        <div class="table-responsive">
+                            <table class="table admin-table align-middle">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th class="d-none d-md-table-cell">Descripción</th>
+                                        <th>Precio</th>
+                                        <th>Stock</th>
+                                        <th class="text-center">Imagen</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Admin JS -->
+    <script src="admin.js"></script>
+</body>
+</html>
